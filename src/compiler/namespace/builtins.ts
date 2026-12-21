@@ -6,7 +6,7 @@ import { MultiValueTypeData, Type, TYPE_NAMESPACES } from "../../typeProcessor/t
 import { ParameterSignatureEntry, ParameterSignature, DefinitionType, FunctionDefinition, ValueDefinition, ConditionDefinition, USE_DEFAULT_RETURN_TYPE, FunctionCallExtraInfo, Definition, PropertyDefinition } from "./definition.ts";
 import { Namespace } from "./namespace.ts";
 import { CREATE_SELECTION_ACTION_LIST, DEPRECATED_ACTIONS, FILTER_SELECTION_ACTION_LIST, FORCED_EVENT_ACTIONS, TYPE_DOMAIN_ACTIONS, TYPE_DOMAIN_CONDITIONS } from "../../data/constants.ts";
-import { BVAR_CONSTRUCTOR, ITEM_CONSTRUCTOR, LOC_CONSTRUCTOR, PAR_CONSTRUCTOR, POT_CONSTRUCTOR, SND_CONSTRUCTOR, VEC_CONSTRUCTOR } from "./constructors.ts";
+import { BVAR_CONSTRUCTOR, ITEM_CONSTRUCTOR, ITEM_FROM_SNBT, LOC_CONSTRUCTOR, PAR_CONSTRUCTOR, POT_CONSTRUCTOR, SND_CONSTRUCTOR, VEC_CONSTRUCTOR } from "./constructors.ts";
 import { expressionizeIfBlock, toNameCase, upperFirst } from "../../util/utils.ts";
 import { OVERRIDES } from "../../data/overrides.ts";
 import { validateArguments } from "../../util/argValidation.ts";
@@ -655,7 +655,7 @@ TYPE_NAMESPACES.loc = new Namespace('loc', {...typeActionMembers('loc'), ...LOC_
 TYPE_NAMESPACES.snd = new Namespace('snd', typeActionMembers('snd'), SND_CONSTRUCTOR);
 TYPE_NAMESPACES.pot = new Namespace('pot', typeActionMembers('pot'), POT_CONSTRUCTOR);
 TYPE_NAMESPACES.par = new Namespace('par', typeActionMembers('par'), PAR_CONSTRUCTOR);
-TYPE_NAMESPACES.item = new Namespace('item', typeActionMembers('item'), ITEM_CONSTRUCTOR);
+TYPE_NAMESPACES.item = new Namespace('item', { ...typeActionMembers('item'), fromSNBT: ITEM_FROM_SNBT }, ITEM_CONSTRUCTOR);
 TYPE_NAMESPACES.list = new Namespace('list', typeActionMembers('list'));
 TYPE_NAMESPACES.dict = new Namespace('dict', typeActionMembers('dict'));
 TYPE_NAMESPACES.dialog = new Namespace('dialog', typeActionMembers('dialog'));

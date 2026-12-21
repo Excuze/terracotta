@@ -14,6 +14,9 @@ import { DFRank } from "./df/constants.ts";
 import { PCodeParser } from "./pcode/pcodeParser.ts";
 import { normalizeLineEndings } from "./util/utils.ts";
 import { generateDataDump } from "./data/datadumper.ts";
+import { decompileTemplates } from "./decompiler/decompiler.ts";
+import { parseTemplateInput } from "./decompiler/templateInput.ts";
+import { decompileCurrentPlot } from "./clientMod/plotDecompiler.ts";
 
 export const VERSION = "1.0.0-beta.10";
 
@@ -182,7 +185,47 @@ async function Main() {
             }
         }
     } 
-    else if (command == "server") {
+    else if (command == "decompile") {
+        const files = positionals.slice(3);
+        if (!files.length || Object.keys(values).length) {
+            process.stderr.write("Usage: terracotta decompile <template.json> [more.json ...]\n");
+            process.exitCode = 1;
+            return;
+        }
+        const inputs: { file: string, input: unknown }[] = [];
+        for (const file of files) {
+            try {
+                const input = parseTemplateInput(await fs.readFile(file, "utf8"));
+                inputs.push({ file, input });
+            } catch (error) {
+                process.stderr.write(`Error in ${file}: ${error instanceof Error ? error.message : String(error)}\n`);
+                process.exitCode = 1;
+                return;
+            }
+        }
+        try {
+            const { source, warnings } = decompileTemplates(inputs);
+            for (const warning of warnings) process.stderr.write(warning + "\n");
+            process.stdout.write(source);
+        } catch (error) {
+            process.stderr.write((error instanceof Error ? error.message : String(error)) + "\n");
+            process.exitCode = 1;
+        }
+    } else if (command == "decompile-plot") {
+        if (positionals.length !== 3 || Object.keys(values).length) {
+            process.stderr.write("Usage: terracotta decompile-plot\n");
+            process.exitCode = 1;
+            return;
+        }
+        try {
+            const { source, warnings } = await decompileCurrentPlot();
+            for (const warning of warnings) process.stderr.write(warning + "\n");
+            process.stdout.write(source);
+        } catch (error) {
+            process.stderr.write(`Error: ${error instanceof Error ? error.message : String(error)}\n`);
+            process.exitCode = 1;
+        }
+    } else if (command == "server") {
         new LanguageServer()
     } else if (command == "dumpdata") {
         let output = JSON.stringify(generateDataDump());

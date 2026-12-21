@@ -1,0 +1,35 @@
+{
+  "blocks": [
+    {"id":"block","block":"event","args":{"items":[]},"action":"Join"},
+    {"id":"block","block":"call_func","args":{"items":[
+      {"item":{"version":0,"id":"comp","data":{"name":"a name"}},"slot":0}
+    ]},"data":"testfunc"},
+    {"id":"block","block":"player_action","args":{"items":[
+      {"item":{"version":1,"id":"pot","data":{"mappingVersion":0,"pot":"minecraft:conduit_power","dur":1000000,"amp":0}},"slot":0},
+      {"item":{"version":0,"id":"bl_tag","data":{"option":"True","tag":"Show Icon","action":"GivePotion","block":"player_action"}},"slot":24},
+      {"item":{"version":0,"id":"bl_tag","data":{"option":"False","tag":"Overwrite Effect","action":"GivePotion","block":"player_action"}},"slot":25},
+      {"item":{"version":0,"id":"bl_tag","data":{"option":"Ambient","tag":"Effect Particles","action":"GivePotion","block":"player_action"}},"slot":26}
+    ]},"action":"GivePotion"},
+    {"id":"block","block":"set_var","args":{"items":[
+      {"item":{"version":0,"id":"var","data":{"name":"playerName","scope":"line"}},"slot":0},
+      {"item":{"version":0,"id":"g_val","data":{"type":"UUID","target":"Default"}},"slot":1}
+    ]},"action":"="},
+    {"id":"block","block":"if_var","args":{"items":[
+      {"item":{"version":0,"id":"var","data":{"name":"playerName","scope":"line"}},"slot":0},
+      {"item":{"version":0,"id":"txt","data":{"name":"Tohbot"}},"slot":1}
+    ]},"action":"="},
+    {"id":"bracket","direct":"open","type":"norm"},
+    {"id":"block","block":"if_game","args":{"items":[
+      {"item":{"version":0,"id":"txt","data":{"name":"Jeremaster"}},"slot":0}
+    ]},"action":"HasPlayer"},
+    {"id":"bracket","direct":"open","type":"norm"},
+    {"id":"block","block":"player_action","args":{"items":[
+      {"item":{"version":0,"id":"comp","data":{"name":"Jere is online!"}},"slot":0},
+      {"item":{"version":0,"id":"bl_tag","data":{"option":"False","tag":"Inherit Styles","action":"SendMessage","block":"player_action"}},"slot":24},
+      {"item":{"version":0,"id":"bl_tag","data":{"option":"No spaces","tag":"Text Value Merging","action":"SendMessage","block":"player_action"}},"slot":25},
+      {"item":{"version":0,"id":"bl_tag","data":{"option":"Centered","tag":"Alignment Mode","action":"SendMessage","block":"player_action"}},"slot":26}
+    ]},"action":"SendMessage"},
+    {"id":"bracket","direct":"close","type":"norm"},
+    {"id":"bracket","direct":"close","type":"norm"}
+  ]
+}

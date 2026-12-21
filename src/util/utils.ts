@@ -70,7 +70,8 @@ export function pathToUri(path: string): URI {
 
 /** wraps value in quotes and takes care of necessary escape sequences */
 export function valueToTCString(value: string, quoteChar: string = '"'): string {
-    return quoteChar + value.replace('\\','\\\\').replace(quoteChar, '\\'+quoteChar).replace('\n','\\n') + quoteChar;
+    return quoteChar + value.replaceAll('\\','\\\\').replaceAll(quoteChar, '\\'+quoteChar)
+        .replaceAll('\n','\\n').replaceAll('\r','\\u000d') + quoteChar;
 }
 
 /** 

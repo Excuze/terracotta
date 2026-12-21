@@ -416,6 +416,20 @@ export class ItemValue extends TangibleValue {
     }
 }
 
+export class SnbtItemValue extends TangibleValue {
+    constructor(public readonly snbt: string, astNode?: ASTNode) {
+        super(astNode);
+    }
+
+    getType(): Type {
+        return Type.item;
+    }
+
+    templateForm() {
+        return { id: "item", data: { item: this.snbt }, version: AD.VERSIONS.item };
+    }
+}
+
 export class LibraryItemValue extends TangibleValue {
     constructor(
         /** this data MUST be valid nbt, always validate nbt before passing it in here */

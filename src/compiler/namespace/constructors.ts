@@ -2,7 +2,7 @@ import { DFCodeblockName, TC_HEADER} from "../../df/constants.ts";
 import { Type } from "../../typeProcessor/type.ts";
 import { allAreCompTimeConstant, getAllowedParticleFields, integerizeHexColor, numberIsHighPrecision, tcParseNumber } from "../../util/utils.ts";
 import { ActionBlock, CodeBlock } from "../codeBlock.ts";
-import { ActionTagValue, BucketVariableValue, CodeValue, ItemValue, LibraryItemValue, LocationValue, MissingValue, NumberValue, ParticleValue, PotionValue, SoundValue, StringValue, TangibleValue, VariableValue, VectorValue } from "../codeValue.ts";
+import { ActionTagValue, BucketVariableValue, CodeValue, ItemValue, LibraryItemValue, LocationValue, MissingValue, NumberValue, ParticleValue, PotionValue, SnbtItemValue, SoundValue, StringValue, StyledTextValue, TangibleValue, VariableValue, VectorValue } from "../codeValue.ts";
 import { DefinitionType, FunctionDefinition, USE_DEFAULT_RETURN_TYPE } from "./definition.ts";
 import * as AD from "../../df/actiondump.ts";
 import { EvaluationContext } from "../codeCompiler.ts";
@@ -920,6 +920,32 @@ export const ITEM_CONSTRUCTOR: FunctionDefinition = {
         );
     },
 }
+
+export const ITEM_FROM_SNBT: FunctionDefinition = {
+    definitionType: DefinitionType.FUNCTION,
+    name: "fromSNBT",
+    description: "Embeds a complete item stack SNBT value in the compiled template.",
+    defaultReturnType: Type.item,
+    signatures: [{ params: [
+        { name: "SNBT", type: Type.txt, optional: false, plural: true },
+    ] }],
+    getReturnType: USE_DEFAULT_RETURN_TYPE,
+    compile(args, namedArgs, ctx, callNode) {
+        if (!args.length || namedArgs.size || !args.every(arg => arg instanceof StyledTextValue)) {
+            ctx.reportError(callNode, 'item.fromSNBT expects constant SNBT text (s"...")');
+            return [new MissingValue(callNode), []];
+        }
+        const snbt = args.map(arg => arg.value).join("");
+        try {
+            const parsed = NBT.parse<NBT.CompoundTag>(snbt);
+            if (typeof parsed.id !== "string" || !parsed.id) throw new Error("expected an item compound with an id");
+        } catch (error) {
+            ctx.reportError(callNode, `Invalid item SNBT: ${error instanceof Error ? error.message : String(error)}`);
+            return [new MissingValue(callNode), []];
+        }
+        return [new SnbtItemValue(snbt, callNode), []];
+    },
+};
 
 export const LITEM_CONSTRUCTOR: FunctionDefinition = {
     definitionType: DefinitionType.FUNCTION,

@@ -1,0 +1,9 @@
+{
+  "blocks": [
+    {"id":"block","block":"func","args":{"items":[
+      {"item":{"version":0,"id":"pn_el","data":{"name":"name","type":"comp","plural":false,"optional":false}},"slot":0},
+      {"item":{"version":0,"id":"hint","data":{"id":"function"}},"slot":25},
+      {"item":{"version":0,"id":"bl_tag","data":{"option":"False","tag":"Is Hidden","action":"dynamic","block":"func"}},"slot":26}
+    ]},"data":"testfunc"}
+  ]
+}

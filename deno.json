@@ -1,4 +1,9 @@
 {
+  "tasks": {
+    "terracotta": "deno run --allow-read --allow-net=127.0.0.1:39893,localhost:39893 --allow-env=XDG_RUNTIME_DIR src/main.ts",
+    "test": "deno test --allow-read --allow-write --allow-run tests/",
+    "test:watch": "deno test --watch --allow-read --allow-write --allow-run tests/"
+  },
   "lint": {
     "exclude": ["src/"]
   },

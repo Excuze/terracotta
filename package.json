@@ -11,6 +11,7 @@
     "copy-paste": "^1.5.3",
     "fflate": "^0.8.2",
     "nbtify": "file:vendor/nbtify-2.2.1.tgz",
+    "tsc": "^2.0.4",
     "vscode-jsonrpc": "^8.2.1",
     "vscode-languageserver": "^9.0.1",
     "vscode-uri": "^3.1.0"

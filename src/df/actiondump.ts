@@ -139,6 +139,7 @@ export class Action {
         public isLegacy: boolean,
         public requiresRank: DFRank = DFRank.UNRANKED,
         public worldPlotExclusive: boolean,
+        public aliases: readonly string[] = [],
     ) {}
 }
 
@@ -429,7 +430,8 @@ for (const actionJson of ACTION_DUMP_JSON.actions) {
         actionJson.icon.cancelledAutomatically,
         actionJson.legacyReplacement != undefined,
         (actionJson.icon.requireTokens ? "" : actionJson.icon.requiredRank) as DFRank,
-        actionJson.icon.worldExclusive
+        actionJson.icon.worldExclusive,
+        actionJson.aliases,
     );
 }
 
